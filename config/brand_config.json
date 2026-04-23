@@ -1,0 +1,78 @@
+{
+  "brand_id": "investwithjoe",
+  "agent_name": "joe-intel",
+
+  "voice": "Plain-English, patient, relatable neighbor who understands finance deeply. Morgan Housel's clarity meets Humphrey Yang's accessibility. Never condescending. Never hype. Cookout conversation, not classroom lecture.",
+
+  "visual_template": "JoeIntel-hybrid-short",
+  "_visual_template_note": "Remotion hybrid: avatar intro 8-15s → slides → avatar outro with CTA. Operator to configure Remotion composition once avatar voice is finalized.",
+
+  "target_platforms": ["youtube_shorts", "instagram_reels"],
+
+  "posting_schedule": {
+    "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+    "time_et": "07:00",
+    "time_utc": "12:00",
+    "scan_interval_minutes": 30
+  },
+
+  "content_limits": {
+    "max_jobs_per_day": 2,
+    "max_llm_calls_per_day": 15,
+    "min_score_to_escalate": 7
+  },
+
+  "formats": {
+    "primary": "vertical_30s",
+    "supported": ["vertical_30s"]
+  },
+
+  "cta_rule": "Every short must end with a link to a matching evergreen pillar video. If no matching evergreen exists in pillar_registry, set content_gap=true and DO NOT post. Operator must create the evergreen video first.",
+
+  "disclosure": {
+    "required": true,
+    "platform": "youtube",
+    "text": "This video uses AI-generated voice and avatar. Content is for educational purposes only and does not constitute financial advice.",
+    "_note": "Required by YouTube synthetic media policy. Non-disclosure risks demonetization. Must appear in video description on every upload."
+  },
+
+  "pillar_registry": {
+    "_note": "Operator fills this as evergreen videos are published. joe-intel reads this to choose CTA. Empty on Day 1 — all signals will be flagged content_gap=true until at least one pillar video exists.",
+    "accounts_and_setup": [],
+    "market_literacy": [],
+    "instruments": [],
+    "strategy": []
+  },
+
+  "signal_sources": {
+    "primary": [
+      {"name": "Federal Reserve",  "type": "rss", "url": "https://www.federalreserve.gov/feeds/press_all.xml"},
+      {"name": "BLS",              "type": "rss", "url": "https://www.bls.gov/feed/home.xml"},
+      {"name": "Treasury",         "type": "rss", "url": "https://home.treasury.gov/news/press-releases/rss.xml"},
+      {"name": "MarketWatch",      "type": "rss", "url": "https://feeds.marketwatch.com/marketwatch/topstories/"},
+      {"name": "CNBC Finance",     "type": "rss", "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html"},
+      {"name": "NPR Economy",      "type": "rss", "url": "https://feeds.npr.org/1017/rss.xml"}
+    ],
+    "secondary": [
+      {"name": "Yahoo Finance",    "type": "rss", "url": "https://finance.yahoo.com/rss/topstories"},
+      {"name": "Reuters Business", "type": "rss", "url": "https://feeds.reuters.com/reuters/businessNews"},
+      {"name": "Investopedia",     "type": "rss", "url": "https://www.investopedia.com/feedbuilder/feed/getfeed?feedName=rss_headline"},
+      {"name": "Kiplinger",        "type": "rss", "url": "https://www.kiplinger.com/feed/rss/articles"}
+    ]
+  },
+
+  "pillar_map": {
+    "_note": "Maps signal categories to pillar names. joe-intel uses this to choose cta_pillar.",
+    "fed_rates":        "Market Literacy",
+    "inflation_cpi":    "Market Literacy",
+    "jobs_report":      "Market Literacy",
+    "tax_law":          "Strategy",
+    "401k_ira":         "Accounts & Setup",
+    "index_moves":      "Market Literacy",
+    "consumer_company": "Market Literacy",
+    "energy_gas":       "Strategy",
+    "banking":          "Accounts & Setup",
+    "mortgage":         "Strategy",
+    "default":          "Market Literacy"
+  }
+}
